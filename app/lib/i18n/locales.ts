@@ -125,6 +125,24 @@ export const LOCALIZED_PATHS: ReadonlySet<string> = new Set([
   "/pricing",
 ]);
 
+/**
+ * Pages of the paused logged-in app. On the static site only the English "app is paused" file exists
+ * (scripts/static/paused.py), so /xx/login, /xx/register … were 404s linked from every localized page
+ * (404 inventory 2026-12-22). Links to them drop the locale prefix there.
+ */
+export const PAUSED_APP_PATHS: ReadonlySet<string> = new Set([
+  "/login",
+  "/register",
+  "/forgot-password",
+  "/reset-password",
+]);
+
+/** localePath(), except that on the static site a paused-app page keeps its English URL. */
+export function siteLocalePath(locale: Locale, path: string, staticSite: boolean): string {
+  if (staticSite && PAUSED_APP_PATHS.has(path.split(/[?#]/)[0] ?? path)) return path;
+  return localePath(locale, path);
+}
+
 /** True when `path` (unprefixed) has a localized page in every locale. */
 export function hasLocalizedPage(path: string): boolean {
   const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;

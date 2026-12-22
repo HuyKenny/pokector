@@ -244,6 +244,9 @@ export default function Pokedex({ loaderData }: Route.ComponentProps) {
               {group.items.map((p) => {
                 const number = `#${String(p.dex).padStart(4, "0")}`;
                 const hasCards = p.cardCount > 0;
+                // Same threshold as sitemap-pokemon.ts: only those hubs are frozen on the static site,
+                // thinner ones were 404s linked from here (404 inventory 2026-12-22) → card search instead.
+                const hasHub = p.cardCount >= 3;
                 const isFav = favorites.has(p.dex);
                 const owned = overlay?.owned[p.dex] ?? 0;
                 return (
@@ -264,7 +267,7 @@ export default function Pokedex({ loaderData }: Route.ComponentProps) {
                     ) : null}
                     <Link
                       to={
-                        hasCards
+                        hasHub
                           ? lp(`/pokemon/${speciesSlug(p.name)}`)
                           : `${lp("/cards")}?q=${encodeURIComponent(p.name)}`
                       }

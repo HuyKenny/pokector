@@ -37,12 +37,26 @@ a{color:var(--accent);text-decoration:none;font-weight:600}a:hover{text-decorati
 """
 
 
+# Localized auth URLs (/cs/login …) have no file: the paused page exists in English only. Since 2026-12-22 no page links
+# them (app/lib/i18n/locales.ts siteLocalePath), but crawlers know them from before (404 inventory) → 301 to English.
+# Keep LOCALES in step with app/lib/i18n/locales.ts.
+LOCALES = ["de", "es", "ru", "zh", "cs", "fr", "pt", "ja", "vi", "ar"]
+LOCALIZED = ["login", "register", "forgot-password", "reset-password"]
+
+
 def main(out):
     for p in PATHS:
         f = os.path.join(out, p + ".html")   # pokector has no trailing slash: /login -> login.html
         os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, "w", encoding="utf-8").write(PAGE)
     print("paused pages:", len(PATHS))
+    # first in _redirects: zmraz.py caps the file at 2 000 lines and Cloudflare drops the rest
+    red = os.path.join(out, "_redirects")
+    old = open(red, encoding="utf-8").read() if os.path.exists(red) else ""
+    lines = [f"/{l}/{p} /{p} 301" for l in LOCALES for p in LOCALIZED]
+    rest = [x for x in old.splitlines() if x.strip() and x not in lines]
+    open(red, "w", encoding="utf-8").write("\n".join((lines + rest)[:2000]) + "\n")
+    print("localized paused redirects:", len(lines))
 
 
 if __name__ == "__main__":

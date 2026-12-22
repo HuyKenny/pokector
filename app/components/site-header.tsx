@@ -13,6 +13,7 @@ import {
   LOCALES,
   type Locale,
   localePath,
+  siteLocalePath,
 } from "~/lib/i18n/locales";
 import { MARKET_CURRENCY, MARKETS, type Market } from "~/lib/market/market";
 import { useStaticSite } from "~/lib/static-site";
@@ -99,6 +100,7 @@ export function SiteHeader({
   t,
 }: SiteHeaderProps) {
   const location = useLocation();
+  const staticSite = useStaticSite();
   const [menuOpen, setMenuOpen] = useState(false);
   // Close the mobile menu on navigation (adjust-state-during-render, not an effect).
   const [prevPath, setPrevPath] = useState(location.pathname);
@@ -135,13 +137,13 @@ export function SiteHeader({
   const authButtons = signedIn ? null : (
     <>
       <Link
-        to={localePath(locale, "/login")}
+        to={siteLocalePath(locale, "/login", staticSite)}
         className="rounded-lg px-3 py-2 text-center text-sm font-medium text-fg-muted hover:text-fg"
       >
         {t.signIn}
       </Link>
       <Link
-        to={localePath(locale, "/register")}
+        to={siteLocalePath(locale, "/register", staticSite)}
         className="rounded-lg bg-accent px-4 py-2 text-center text-sm font-medium text-(color:--color-on-accent) hover:bg-accent-strong"
       >
         {t.getStarted}

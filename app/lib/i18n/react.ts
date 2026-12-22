@@ -6,7 +6,9 @@
 import { useMemo } from "react";
 import { useParams } from "react-router";
 
-import { LANG_TAGS, type Locale, localePath, resolveLocale } from "./locales";
+import { useStaticSite } from "~/lib/static-site";
+
+import { LANG_TAGS, type Locale, resolveLocale, siteLocalePath } from "./locales";
 
 /** Active locale, resolved from the `:locale` route param (English when absent). */
 export function useLocale(): Locale {
@@ -27,5 +29,9 @@ export function useLangTag(): string {
  */
 export function useLocalePath(): (path: string) => string {
   const locale = useLocale();
-  return useMemo(() => (path: string) => localePath(locale, path), [locale]);
+  const staticSite = useStaticSite();
+  return useMemo(
+    () => (path: string) => siteLocalePath(locale, path, staticSite),
+    [locale, staticSite],
+  );
 }
