@@ -18,6 +18,8 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
     description: data.post.description,
     canonical: data.canonical,
     type: "article",
+    image: data.post.image,
+    appUrl: data.appUrl,
   });
 }
 
@@ -57,6 +59,7 @@ export default function BlogPost({ loaderData, params }: Route.ComponentProps) {
             headline: post.title,
             description: post.description,
             datePublished: post.date,
+            ...(post.image ? { image: canonicalUrl(appUrl, post.image) } : {}),
             author: { "@type": "Organization", name: "Pokector" },
             publisher: { "@type": "Organization", name: "Pokector" },
             mainEntityOfPage: canonicalUrl(appUrl, `/blog/${post.slug}`),
@@ -84,6 +87,27 @@ export default function BlogPost({ loaderData, params }: Route.ComponentProps) {
           <time dateTime={post.date}>{post.date}</time> · Pokector
         </p>
       </header>
+
+      {post.image ? (
+        <figure>
+          <img
+            src={post.image}
+            alt={post.imageAlt ?? ""}
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            className="aspect-video w-full rounded-(--radius-card) object-cover"
+          />
+          {post.imageCredit ? (
+            <figcaption className="mt-2 text-xs text-fg-faint">
+              Photo:{" "}
+              <a href={post.imageCreditUrl} rel="noopener nofollow" className="hover:text-fg">
+                {post.imageCredit} / Pexels
+              </a>
+            </figcaption>
+          ) : null}
+        </figure>
+      ) : null}
 
       <div className="prose-blog">
         <Article />

@@ -205,6 +205,31 @@ html.dark {
 .prose-blog em {
   font-style: italic;
 }
+.prose-blog .blog-table {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+.prose-blog table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.prose-blog th,
+.prose-blog td {
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-bottom: 1px solid var(--color-edge);
+  text-align: left;
+}
+.prose-blog th {
+  color: var(--color-fg-muted);
+  font-weight: 600;
+}
+.prose-blog td:last-child,
+.prose-blog th:last-child {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+}
 .prose-blog a {
   color: var(--color-accent);
   text-decoration: underline;

@@ -13,6 +13,11 @@ export interface BlogFrontmatter {
   /** "YYYY-MM-DD" */
   date: string;
   category: string;
+  /** Optional lead photo (1280×720) under /public, with alt text and credit. */
+  image?: string;
+  imageAlt?: string;
+  imageCredit?: string;
+  imageCreditUrl?: string;
 }
 
 interface MdxModule {
